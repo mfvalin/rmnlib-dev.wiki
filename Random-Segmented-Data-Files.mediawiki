@@ -1,0 +1,72 @@
+== file layout (tentative) ==
+=== file ===
+  segmented file layout : a segmented file is a sequential (indexable) suite of records
+                          each record is a sequence of 32 bit elements (BIG or LITTLE ENDIAN)
+
+  it is valid for a file to contain records having a different endianness
+
+  <-------------------- segment 0 -------------------->   <-------------------- segment N -------------------->
+  +--------+------+--------+------+-----------+-------+   +--------+------+--------+------+-----------+-------+
+  | S O S  | data | ...... | data | directory | E O S |...| S O S  | data | ...... | data | directory | E O S | ....
+  +--------+------+--------+------+-----------+-------+   +--------+------+--------+------+-----------+-------+
+   ^                                              |        ^                                              |       
+   +-----------------------------------------<----+        +-----------------------------------------<----+
+   ^                                                                                                      |
+   +-----------------------------------------<----------------------- fused case --------------------<----+
+
+   S O S : Start Of Segment
+   E O S : End Of Segment (contains "pointer" to beginning of segment or beginning of 1st segment in file
+   segments may get fused in which case the directory of the last segment would cover the whole file
+   concatenated files are a VALID segmented file
+=== records ===
+==== Start Of Segment ====
+        LNG       ZR             RT      SIGN         SIGN      ZR             RT       LNG
+   +-------------+----+---------+----+------------+------------+----+---------+----+-------------+
+   |  0x00000003 |0x00| 0x0000  |0x03|   'APPL'   |   'SRF0'   |0x00| 0x0000  |0x03|  0x00000003 |
+   +-------------+----+---------+----+------------+------------+----+---------+----+-------------+
+       32 bits   8 bits 16 bits 8 bits   32 bits      32 bits  8 bits 16 bits 8 bits   32 bits
+
+   LNG   length      : 3 64 bit elements
+   ZR    zero byte   : used as endianness detector
+   RT    record type : 3 (Start Of Segment)
+   SIGN  file type signature (APPL is FsTd for "RPN standard" files)
+   Note: RT == 0 is ILLEGAL
+
+==== End Of Segment ====
+         LNG       ZR             RT            SEGL             ZR             RT       LNG
+   +-------------+----+---------+----+------------+------------+----+---------+----+-------------+
+   |  0x00000003 |0x00| 0x0000  |0x04|  SEGL(lo)  |  SEGL(hi)  |0x00| 0x0000  |0x04|  0x00000003 |
+   +-------------+----+---------+----+------------+------------+----+---------+----+-------------+
+       32 bits   8 bits 16 bits 8 bits  32 bits      32 bits   8 bits 16 bits 8 bits   32 bits
+
+   LNG   length      : 3 64 bit elements
+   ZR    zero byte   : used as endianness detector
+   RT    record type : 4 (End Of Segment)
+   SEGL  length of segment in BYTES, including S O S and E O S ( SEGL(lo) | ( SEGL(hi) << 32 ) )
+   Note: RT == 0 is ILLEGAL
+==== data record ====
+                   ZR             RT      data payload       ZR             RT
+   +-------------+----+---------+----+                     +----+---------+----+-------------+
+   |   LNG(lo)   |0x00| LNG(hi) |0x01| ..................  |0x00| LNG(hi) |0x01|   LNG(lo)   |
+   +-------------+----+---------+----+                     +----+---------+----+-------------+
+       32 bits   8 bits 16 bits 8 bits                     8 bits 16 bits 8 bits    32 bits
+
+   LNG   length      : in 64 bit elements (0 -> 2 PBytes) = LNG(lo) | ( LNG(hi)<<32 )
+   ZR    zero byte   : used as endianness detector
+   RT    record type : 1 (data)
+   Note: RT == 0 is ILLEGAL
+   data payload is a sequence of 32 bit items
+===== data payload structure =====
+==== directory record ====
+                   ZR             RT       directory         ZR             RT
+   +-------------+----+---------+----+                     +----+---------+----+-------------+
+   |     LNG     |0x00| 0x0000  |0x02| ..................  |0x00| 0x0000  |0x02|     LNG     |
+   +-------------+----+---------+----+                     +----+---------+----+-------------+
+       32 bits   8 bits 16 bits 8 bits                     8 bits 16 bits 8 bits    32 bits
+
+   LNG   length      : in 64 bit elements 
+   ZR    zero byte   : used as endianness detector
+   RT    record type : 2 (directory block)
+   Note: RT == 0 is ILLEGAL
+   directory is a sequence of 32 bit items
+===== directory structure =====
