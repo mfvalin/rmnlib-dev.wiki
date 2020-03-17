@@ -70,3 +70,43 @@
    Note: RT == 0 is ILLEGAL
    directory is a sequence of 32 bit items
 ===== directory structure =====
+=== metadata ===
+==== compatible metadata ====
+ (to preserve old API usage when possible)
+     search metadata  (FIXED, mandatory)
+      datev  (old style)
+      ip1    (lower 4 bits masked)
+      ip2    (lower 4 bits masked)
+      ip3    (lower 4 bits masked)
+      typvar (first 2 only, rest masked)
+      nomvar (first 4 only, rest masked)
+      etiket (first 12 only, rest masked)
+     informative metadata (FIXED, mandatory)
+      deet (lower 24 bits only)  (in seconds)
+      npas (lower 26 bits only)
+      ni   (lower 24 bits only)
+      nj   (lower 24 bits only)
+      nk   (lower 20 bits only)
+      dtyp
+      nbits
+      grtyp (first 1 only)
+      ig1  (lower 24 bits only)
+      ig2  (lower 24 bits only)
+      ig3  (lower 24 bits only)
+      ig4  (lower 24 bits only)
+==== new metadata ====
+     search metadata (variable with mandatory items ?)
+      dateo   full 64 bits in micro/nano seconds
+      ip1/2/3 extended to full 32 bits (4 extra bits for mantissa)
+      typvar  extended to 4/5 characters ? case sensitivity ?
+      nomvar  extended to 5 characters ? case sensitivity ?
+      etiket  extended to 20 characters ? case sensitivity ?
+      type+value (the new IPn) how many pairs (TPn+FPn|UPn|SPn) (Type+Float/Unsigned/Signed) (32 bits, coded)
+     informative metadata (variable with mandatory items ?)
+      deet    extended to full 32 bits (with LNG style encoding) (0bb 10b 110)
+      npas    extended to full 32 bits
+      dtyp
+      nbits
+      grtyp (extended to ? characters)
+      ig1/2/3/4 (extended to 32 bits)
+      extra geoloc  TBD
