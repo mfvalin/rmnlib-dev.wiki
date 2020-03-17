@@ -101,7 +101,8 @@
       typvar  extended to 4/5 characters ? case sensitivity ?
       nomvar  extended to 5 characters ? case sensitivity ?
       etiket  extended to 20 characters ? case sensitivity ?
-      type+value (the new IPn) how many pairs (TPn+FPn|UPn|SPn) (Type+Float/Unsigned/Signed) (32 bits, coded)
+      type+value (the new IPn) how many pairs (TPn+FPn|UPn|SPn) 
+                 (Type+Float/Unsigned/Signed) (32 bits, coded)
      informative metadata (variable with mandatory items ?)
       deet    extended to full 32 bits (with LNG style encoding) (0bb 10b 110)
       npas    extended to full 32 bits
