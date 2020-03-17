@@ -10,11 +10,12 @@ Version  2020  initial thoughts
 
 =Data structures=
 * 2D,3D,clouds,profiles,timeseries,xsection,tsection,meshes,trajectory.
+(have to figure a way to properly tag/store/compress data along the 3 x/y/z axis in any combination)
 
 =Metadata=
 * 2 level of metadata ?
 ** Table/IPs for searching
-** Free format for anything else
+** Free format for anything else (or key/value pairs ?)
 * Standard for file level and field level metadata. Free format is simple but it needs to be structured, use versioning.
 * Manage data status, stats and ranges
 ** Avg,min,max (over time, layer, ???), bias, stddev, 
@@ -29,24 +30,24 @@ Version  2020  initial thoughts
 ***Unit
 ***ShortName (VAR)
 ***LongName
-***Ancilliary (vector components ?)
+***Ancilliary (vector components ?)(generalized tuples ?)
 ***Descrition (ETIKET)
 ***Type (TYPVAR)
 ***Level/Depth (IP1)
 ***LevelType (IP1)
-***Level Increment (increment direction)
+***Level Increment (increment direction)(goes with level type)
 ***ForecastTime (DATEV)
-***ValidTime (DATE)
+***ValidTime (DATE)  (the good old dateo/datev conundrum)
 ***TimeStepNo (IP2,NPAS)
 ***TimeStepLen (DEET)
 ***Precision (NPACK)
-***Process/Method (min,max,average,…) over interval
+***Process/Method (min,max,average,…) over interval (associate with extended TYPVAR ?)
 ****Time 
 ****Vertical
 ****Horizontal
 ***Missing value (many, or fillValue, flags)
 ***Mask (Many)			
-***Informative (Min/Max/Avg/StdDev)
+***Informative (Min/Max/Avg/StdDev) (as byproducts of hierarchical compression ?)
 **Per File
 ***Discipline (Meteo,Hydrology,Surface,Oceanography,Airquality,Emergency)
 ***Type of generating process ( analysis, forecast, ensemble forecast, nowcast, hindcast, …)
@@ -63,19 +64,19 @@ Version  2020  initial thoughts
 ***Transform
 ***Dimension (NI,NJ)
 ***Cell Measures/Area/Volume
-***Hide << ^^ !! …
+***Hide << ^^ !! HY ^> … (the metadata duplication conundrum !)
 **Type de calendrier ?
 
 =Other considerations=
 * Unit decoupled from var (UDUnits pour unit conversion)
-* Time in milliseconds (unix time + negative)
+* Time in milliseconds (unix time + negative) (extended julian with milli/micro seconds)
 * Georef formalized + correct datum
 * 2 format possible (streaming vs local) for writing 2D slice of vertical prof.
-* Manage 3D (NK ?)
-* Explore distributed options
-* Multiple missing values
+* Manage 3D (NK ?)  ( associate i/j/k dimensions with appropriate x/y/z direction ? )
+* Explore distributed options (chunking, hierarchical storage, ...)
+* Multiple missing values (different kinds of "missing" data)
 ** (''Does this cover?'' An explicit value to represent any missing data (e.g. NaN))
-* Mask management, multiple masks
+* Mask management, multiple masks (implicit vs explicit mask because of compression side effects)
 * An export format will be supported from rmnlib (Grib,netcdf, GDAL  ?)
 * Should we use tables for metadata info and if so, use standard ones (grib, CF, ...)
 
