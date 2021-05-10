@@ -1,5 +1,5 @@
 === PUBLIC_INCLUDES ===
- c_binding_extras.hf       produit avec l'outil 
+ c_binding_extras.hf       produit avec l'outil c_binding_extras.c 
  iso_c_binding_extras.hf   interfaces avec libc pour Fortran (nécessite c_binding_extras.hf)
 === tools ===
  c_binding_extras.c        programme servant à produire c_binding_extras.hf
