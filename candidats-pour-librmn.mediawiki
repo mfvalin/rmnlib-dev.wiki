@@ -3,3 +3,5 @@
  iso_c_binding_extras.hf   interfaces avec libc pour Fortran (nécessite c_binding_extras.hf)
 === tools ===
  c_binding_extras.c        programme servant à produire c_binding_extras.hf
+=== code ===
+ cpu_affinity.F90          contrôle de l'affinité d'un processus Linux (association avec les CPUs)
