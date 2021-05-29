@@ -5,3 +5,4 @@
  c_binding_extras.c        programme servant à produire c_binding_extras.hf
 === code ===
  cpu_affinity.F90          contrôle de l'affinité d'un processus Linux (association avec les CPUs)
+ get_cpu_affinity.c        fonctions de traduction pour l'affinité des processus + info nombre de cpus actifs
