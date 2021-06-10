@@ -1,8 +1,11 @@
 === PUBLIC_INCLUDES ===
  c_binding_extras.hf       produit avec l'outil c_binding_extras.c 
  iso_c_binding_extras.hf   interfaces avec libc pour Fortran (nécessite c_binding_extras.hf)
+ IgnoreTypeKindRank.hf     support pour interface "ignore type/kind/rank" 
+ serializer.hf             macros pour le "serializer" (semblable au "pickling" de python)
 === tools ===
  c_binding_extras.c        programme servant à produire c_binding_extras.hf
 === code ===
  cpu_affinity.F90          contrôle de l'affinité d'un processus Linux (association avec les CPUs)
  get_cpu_affinity.c        fonctions de traduction pour l'affinité des processus + info nombre de cpus actifs
+ serializer.F90            fonctions Fortran pour le "serializer"
